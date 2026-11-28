@@ -1,9 +1,1 @@
-{
-  "name": "FileFix - File Converter",
-  "short_name": "FileFix",
-  "start_url": "./",
-  "display": "standalone",
-  "background_color": "#f7f8fc",
-  "theme_color": "#6558e8",
-  "icons": []
-}
+{"name":"FileFix","short_name":"FileFix","start_url":"./","display":"standalone","background_color":"#f7f8fc","theme_color":"#6558e8","icons":[{"src":"assets/favicon.svg","sizes":"any","type":"image/svg+xml"}]}

@@ -1,55 +1,50 @@
-# FileFix
+# FileFix 1.1
 
-**Free, privacy-first, browser-based file conversion toolkit.** Hebrew and English UI, RTL/LTR support, responsive layout, and GitHub Pages deployment.
+Free, bilingual (Hebrew/English), privacy-first file conversion tools that run in the browser.
 
-## Current working features
+## Features
 
-- **Images:** JPG/JPEG, PNG and WEBP conversion using the browser Canvas API. Transparency is preserved for PNG/WEBP; JPEG gets a white background.
-- **PDF:** Merge multiple PDF files using PDF-Lib.
-- **Documents:** DOCX to TXT (Mammoth), TXT/MD/HTML text wrapping conversions.
-- **Data:** CSV, JSON, XML and XLSX/XLS conversions (first worksheet for spreadsheets).
-- **Archives:** Create ZIP archives and extract ZIP contents (JSZip).
-- **Audio:** Decode browser-supported audio formats and export PCM WAV using Web Audio.
-
-## Planned / not yet implemented
-
-Video transcoding, advanced audio codecs, PDF text extraction/splitting, Office layout-preserving conversions, RAR/7Z extraction, SVG/HEIC conversion, and 3D model conversion are **not** implemented in this initial release. The UI marks future categories accordingly. Browser codec and memory support varies.
+- **Images:** PNG, JPEG and WEBP export (browser Canvas).
+- **PDF:** merge multiple PDFs, split a PDF into one-page files, extract selectable text to TXT (pdf-lib + PDF.js).
+- **Documents:** DOCX to TXT/HTML/Markdown and text-based TXT/HTML/Markdown conversions (Mammoth extracts DOCX text; this is not a layout-preserving Word exporter).
+- **Data:** CSV, JSON, XML, XLSX and XLS conversion (SheetJS; first worksheet is used for spreadsheet input).
+- **Archives:** create ZIP and extract ZIP (JSZip).
+- **Audio/video:** FFmpeg.wasm conversions to MP3, WAV, OGG, FLAC, M4A, MP4, WEBM and GIF.
+- Responsive Hebrew RTL and English LTR UI; light/dark theme; optional PWA shell cache.
 
 ## Run locally
 
-No build step is required.
+Open `index.html` from a local web server (recommended), for example:
 
-1. Download or clone this repository.
-2. Open `index.html` in a modern browser, or serve the folder with a static server:
-   ```bash
-   python -m http.server 8000
-   ```
-3. Visit `http://localhost:8000`.
+```bash
+python -m http.server 8000
+```
 
-The libraries are loaded from public CDNs, so an internet connection is needed for PDF, ZIP, spreadsheet and DOCX features. Image, basic text and browser-supported audio processing run locally.
+Then visit `http://localhost:8000`.
 
 ## Deploy to GitHub Pages
 
-1. Create a GitHub repository named `FileFix`.
-2. Upload the contents of this folder to the repository root.
-3. In **Settings → Pages**, select **Deploy from a branch**, choose `main` and `/ (root)`.
-4. Save and wait for GitHub Pages to publish the site.
+Upload the contents of this folder to the repository root, commit to `main`, then configure **Settings → Pages → Deploy from a branch → main → /(root)**.
 
-## Privacy
+## Privacy and network behavior
 
-FileFix processes selected files in the browser. It does not upload files to a FileFix backend because there is no backend. Third-party libraries are loaded from CDNs; the browser makes network requests to those providers to download the library code. Do not use this build for highly sensitive documents if you require a fully offline supply chain. A future self-hosted release can bundle and pin dependencies.
+Selected files are processed in the browser and are not uploaded to a FileFix backend. The application downloads open-source JavaScript/WASM libraries from public CDNs when the page loads or when a conversion engine is first used. Those library requests require internet access. The website host and CDN can receive ordinary connection metadata; the files selected for conversion are not sent to them by this app.
 
-## Security notes
+## Important limitations
 
-- Do not open files from untrusted sources unless you trust your browser and the relevant parsing library.
-- ZIP extraction does not execute extracted files, but extracted files may still be unsafe to open.
-- Large files may exhaust browser memory.
-- Always keep the original file; conversion can alter formatting or metadata.
+- FFmpeg.wasm is a large first-time download and video conversions can be slow or memory-intensive. Some codecs/containers may not be supported by the bundled FFmpeg build or browser.
+- FFmpeg's single-thread browser build is used; no SharedArrayBuffer or cross-origin isolation is required.
+- PDF text extraction works for text-based PDFs, not scanned pages. OCR is not included.
+- PDF split creates one output PDF per page; it does not yet accept custom page ranges.
+- DOCX conversion extracts text and does not preserve Word layout, tables, images or formatting.
+- Spreadsheet conversion uses the first worksheet only.
+- 3D model conversion is listed as a future feature and is not enabled in this release.
+- No server-side conversion, account system, analytics or file storage is included.
+
+## Dependencies (loaded from CDN)
+
+JSZip, pdf-lib, PDF.js, SheetJS, Mammoth, FFmpeg.wasm and FFmpeg core. Review their respective licenses and versions before commercial redistribution.
 
 ## License
 
 MIT. See [LICENSE](LICENSE).
-
-## Contributions
-
-Issues and pull requests are welcome. Please include a minimal sample file (with no personal data) and browser details when reporting a conversion problem.
