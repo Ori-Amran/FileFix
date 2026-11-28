@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#6558e8"><meta name="description" content="FileFix — ממיר קבצים חינמי, פרטי ומקומי בדפדפן.">
+<title>FileFix — ממיר הקבצים שלך</title><link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+ <a class="brand" href="#" aria-label="FileFix home"><span class="brand-icon">F</span><span>FileFix</span></a>
+ <nav><a href="#tools" data-i18n="tools">כלים</a><a href="#how" data-i18n="how">איך זה עובד?</a><a href="https://github.com/" target="_blank" rel="noreferrer">GitHub ↗</a></nav>
+ <div class="header-actions"><span class="privacy-pill"><i></i><span data-i18n="private">הקבצים נשארים אצלך</span></span><button id="langBtn" class="lang-btn">EN</button><button id="themeBtn" class="icon-btn" aria-label="Toggle theme">◐</button></div>
+</header>
+<main>
+<section class="hero">
+ <div class="hero-copy"><span class="eyebrow" data-i18n="eyebrow">פשוט. מהיר. פרטי.</span>
+  <h1 data-i18n="headline">כל הקבצים שלך.<br><em>כל ההמרות.</em></h1>
+  <p data-i18n="subhead">ממירים תמונות, מסמכים, PDF, נתונים וקבצים דחוסים — ישירות בדפדפן, בלי הרשמה ובלי להעלות קבצים לשרת.</p>
+  <div class="hero-points"><span>✓ <b data-i18n="noUpload">ללא העלאה לשרת</b></span><span>✓ <b data-i18n="free">חינם וללא הרשמה</b></span></div>
+ </div>
+ <div class="hero-art"><div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="file-card card-a"><b>JPG</b><small>image.jpg</small></div><div class="file-card card-b"><b>PDF</b><small>document.pdf</small></div><div class="convert-center">↔</div><div class="file-card card-c"><b>DOCX</b><small>report.docx</small></div><div class="spark s1">✦</div><div class="spark s2">✧</div></div>
+</section>
+<section class="workspace" id="tools">
+ <div class="section-head"><div><span class="eyebrow" data-i18n="workspace">סביבת עבודה</span><h2 data-i18n="chooseTool">מה תרצה להמיר?</h2></div><div class="search-wrap"><span>⌕</span><input id="searchInput" data-i18n-placeholder="search" placeholder="חיפוש כלי או פורמט..."></div></div>
+ <div class="category-tabs" id="categoryTabs"></div>
+ <div class="tool-layout">
+  <aside class="tool-list" id="toolList"></aside>
+  <section class="converter-panel">
+   <div class="converter-title"><div class="tool-symbol" id="toolSymbol">▧</div><div><h3 id="toolTitle">המרת תמונות</h3><p id="toolDesc">המרה בין פורמטים נפוצים</p></div></div>
+   <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Choose files">
+    <input type="file" id="fileInput" multiple hidden>
+    <div class="upload-icon">↑</div><h3 data-i18n="dropTitle">גרור קבצים לכאן</h3><p data-i18n="dropSub">או לחץ לבחירת קבצים מהמחשב</p><button class="primary-btn" id="browseBtn" data-i18n="browse">בחירת קבצים</button><small id="acceptedHint">JPG, PNG, WEBP, GIF, BMP</small>
+   </div>
+   <div id="fileQueue" class="file-queue"></div>
+   <div class="options-row"><label><span data-i18n="convertTo">המר לפורמט</span><select id="formatSelect"></select></label><label id="qualityWrap"><span data-i18n="quality">איכות</span><select id="qualitySelect"><option value="0.95">גבוהה</option><option value="0.8" selected>מאוזנת</option><option value="0.6">דחיסה גבוהה</option></select></label></div>
+   <div class="actions-row"><button id="convertBtn" class="primary-btn" disabled data-i18n="convert">המר קבצים</button><button id="clearBtn" class="secondary-btn" data-i18n="clear">נקה</button></div>
+   <div id="status" class="status" aria-live="polite"></div><div id="results" class="results"></div>
+   <div class="privacy-note"><span>🔒</span><span data-i18n="privacyNote">העיבוד מתבצע במכשיר שלך. הקבצים אינם נשלחים לשרת.</span></div>
+  </section>
+ </div>
+</section>
+<section class="categories" id="how"><div class="section-head"><div><span class="eyebrow" data-i18n="formats">פורמטים וכלים</span><h2 data-i18n="allTools">כל מה שצריך במקום אחד</h2></div></div><div class="category-grid" id="categoryGrid"></div></section>
+<section class="disclaimer"><b data-i18n="important">חשוב לדעת</b><p data-i18n="limits">לא כל פורמט ניתן להמרה בדפדפן. FileFix מציג רק פעולות שנתמכות בפועל. המרות כבדות של וידאו, אודיו ופורמטים מקצועיים יתווספו בשלבים הבאים. שמור תמיד עותק של הקובץ המקורי.</p></section>
+</main>
+<footer><a class="brand" href="#"><span class="brand-icon">F</span><span>FileFix</span></a><span data-i18n="footer">כלי המרה חינמי. הקבצים נשארים אצלך.</span><span>© <span id="year"></span> FileFix · MIT</span></footer>
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js"></script>
+<script src="app.js"></script>
+</body></html>
