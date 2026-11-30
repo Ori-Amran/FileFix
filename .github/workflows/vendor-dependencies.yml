@@ -36,9 +36,9 @@ jobs:
           npm install --prefix .deps --no-save --ignore-scripts --no-audit --no-fund \
             jszip@3.10.1 \
             pdf-lib@1.17.1 \
-            pdfjs-dist@3.11.174 \
-            xlsx@0.18.5 \
-            mammoth@1.8.0 \
+            pdfjs-dist@5.6.205 \
+            xlsx@https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz \
+            mammoth@1.11.0 \
             @ffmpeg/ffmpeg@0.12.10 \
             @ffmpeg/core@0.12.10 \
             playwright@1.56.1
@@ -47,8 +47,8 @@ jobs:
           mkdir -p vendor/licenses
           cp .deps/node_modules/jszip/dist/jszip.min.js vendor/jszip.min.js
           cp .deps/node_modules/pdf-lib/dist/pdf-lib.min.js vendor/pdf-lib.min.js
-          cp .deps/node_modules/pdfjs-dist/build/pdf.min.js vendor/pdf.min.js
-          cp .deps/node_modules/pdfjs-dist/build/pdf.worker.min.js vendor/pdf.worker.min.js
+          cp .deps/node_modules/pdfjs-dist/build/pdf.min.mjs vendor/pdf.min.mjs
+          cp .deps/node_modules/pdfjs-dist/build/pdf.worker.min.mjs vendor/pdf.worker.min.mjs
           cp .deps/node_modules/xlsx/dist/xlsx.full.min.js vendor/xlsx.full.min.js
           cp .deps/node_modules/mammoth/mammoth.browser.min.js vendor/mammoth.browser.min.js
           cp .deps/node_modules/@ffmpeg/ffmpeg/dist/umd/ffmpeg.js vendor/ffmpeg.js
