@@ -27,6 +27,9 @@ try {
   await page.goto('http://127.0.0.1:4173/index.html',{waitUntil:'domcontentloaded'});
   await page.waitForFunction(()=>!!window.FFmpegWASM?.FFmpeg,{timeout:15000});
   await page.waitForFunction(()=>!!window.pdfjsLib,{timeout:15000});
+  const documentSmoke=await page.evaluate(async()=>{const doc=await PDFLib.PDFDocument.create();const p=doc.addPage();p.drawText('FileX PDF smoke');const bytes=await doc.save();const parsed=await window.pdfjsLib.getDocument({data:bytes}).promise;const content=await (await parsed.getPage(1)).getTextContent();const text=content.items.map(x=>x.str).join(' ');const book=XLSX.utils.book_new();const sheet=XLSX.utils.aoa_to_sheet([['format','value'],['xlsx',42]]);XLSX.utils.book_append_sheet(book,sheet,'Test');const encoded=XLSX.write(book,{type:'array',bookType:'xlsx'});const decoded=XLSX.read(encoded,{type:'array'});const value=XLSX.utils.sheet_to_json(decoded.Sheets.Test,{header:1})[1][1];return {pdfVersion:window.pdfjsLib.version,pages:parsed.numPages,text,xlsxVersion:XLSX.version,xlsxValue:value};});
+  if(documentSmoke.pages!==1||!documentSmoke.text.includes('FileX PDF smoke')||documentSmoke.xlsxValue!==42)throw new Error('PDF/XLSX browser smoke test failed: '+JSON.stringify(documentSmoke));
+  console.log('Document conversion smoke test passed:',JSON.stringify(documentSmoke));
   const sample=fs.readFileSync(path.join(root,'tests','sample.mp4'));
   const result=await page.evaluate(async bytes=>{
     const ffmpeg=new window.FFmpegWASM.FFmpeg();
