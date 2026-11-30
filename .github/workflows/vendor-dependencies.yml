@@ -80,8 +80,8 @@ jobs:
           cd audit-temp
           npm init -y
           npm install --package-lock-only --ignore-scripts --no-audit \
-            jszip@3.10.1 pdf-lib@1.17.1 pdfjs-dist@3.11.174 \
-            xlsx@0.18.5 mammoth@1.8.0 \
+            jszip@3.10.1 pdf-lib@1.17.1 pdfjs-dist@5.6.205 \
+            xlsx@https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz mammoth@1.11.0 \
             @ffmpeg/ffmpeg@0.12.10 @ffmpeg/core@0.12.10 playwright@1.56.1
           npm audit --json > ../dependency-audit.json || true
           cd ..
