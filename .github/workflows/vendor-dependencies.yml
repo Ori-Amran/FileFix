@@ -76,7 +76,8 @@ jobs:
       - name: Dependency vulnerability report
         continue-on-error: true
         run: |
-          cd .deps
+          mkdir -p audit-temp
+          cd audit-temp
           npm init -y
           npm install --package-lock-only --ignore-scripts --no-audit \
             jszip@3.10.1 pdf-lib@1.17.1 pdfjs-dist@3.11.174 \
@@ -85,6 +86,7 @@ jobs:
           npm audit --json > ../dependency-audit.json || true
           cd ..
           node -e "const a=require('./dependency-audit.json'); console.log('Dependency audit:', JSON.stringify(a.metadata?.vulnerabilities || {}));"
+          rm -rf audit-temp
       - name: Commit vendored dependencies
         run: |
           git config user.name "github-actions[bot]"
