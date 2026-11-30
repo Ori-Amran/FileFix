@@ -22,11 +22,11 @@ assert.match(app, /100\*1024\*1024/,'Per-file size cap missing');
 assert.match(sw, /vendor\/814\.ffmpeg\.js/,'Service worker does not precache FFmpeg worker chunk');
 assert.match(sw, /cache\.put\(e\.request/,'Service worker does not cache same-origin runtime assets');
 assert.doesNotMatch(sw, /vendor\/ffmpeg-core\.wasm/,'Large FFmpeg core should load lazily, not on every first visit');
-assert.match(sw, /vendor\/pdf\.worker\.min\.mjs/,'Service worker does not precache PDF worker');
+assert.match(sw, /vendor\/pdf-worker\.js/,'Service worker does not precache PDF worker');
 assert.ok(!fs.existsSync(new URL('../vendor/pdf.min.js', import.meta.url)), 'Legacy vulnerable PDF.js bundle remains');
 assert.ok(!fs.existsSync(new URL('../vendor/pdf.worker.min.js', import.meta.url)), 'Legacy vulnerable PDF.js worker remains');
 assert.match(privacy, /אינו שולח את תוכן הקבצים לשרת FileX/,'Privacy statement about local files missing');
-for (const p of ['vendor/jszip.min.js','vendor/pdf-lib.min.js','vendor/pdf-loader.mjs','vendor/pdf.min.mjs','vendor/pdf.worker.min.mjs','vendor/xlsx.full.min.js','vendor/mammoth.browser.min.js','vendor/ffmpeg.js','vendor/814.ffmpeg.js','vendor/ffmpeg-core.js','vendor/ffmpeg-core.wasm']) {
+for (const p of ['vendor/jszip.min.js','vendor/pdf-lib.min.js','vendor/pdf-loader.js','vendor/pdf-module.js','vendor/pdf-worker.js','vendor/xlsx.full.min.js','vendor/mammoth.browser.min.js','vendor/ffmpeg.js','vendor/814.ffmpeg.js','vendor/ffmpeg-core.js','vendor/ffmpeg-core.wasm']) {
   assert.ok(fs.existsSync(new URL('../' + p, import.meta.url)), 'Missing vendored dependency: ' + p);
 }
 console.log('FileX static security/smoke checks passed.');
