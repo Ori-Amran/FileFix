@@ -3,10 +3,10 @@
 Free bilingual (Hebrew/English) file conversion tools running in your browser.
 
 ## What it does
-- Images: PNG, JPEG and WEBP using the browser canvas.
-- PDF: merge, split and extract selectable text.
+- Images: PNG, JPEG and WEBP output, with AVIF output where the browser supports it; browser-decodable inputs such as GIF and BMP may also work (animated GIFs are flattened to a still image).
+- PDF: merge, split, rotate pages by 90 degrees and extract selectable text.
 - Documents: DOCX text extraction and TXT/HTML/Markdown conversion.
-- Data: CSV, JSON, XML, XLSX and XLS (first worksheet).
+- Data: CSV, TSV, JSON, XML, XLSX and XLS (first worksheet).
 - Archives: create and extract ZIP.
 - Audio/video: FFmpeg.wasm conversions. The video engine is downloaded on first media conversion and cached locally.
 
@@ -22,7 +22,7 @@ FileX does not provide a conversion backend. Files selected by a visitor are pro
 ## Security limits
 - This is a browser-side utility, not a certified secure file-processing environment.
 - Use only files you are authorized to process. Avoid highly confidential files on shared or untrusted devices.
-- Client-side safeguards limit selection to 20 files, 100 MB per file and 300 MB total; image processing is limited to 40 megapixels; audio/video inputs are limited to 100 MB; ZIP extraction is capped by entry count and declared uncompressed sizes.
+- Client-side safeguards limit selection to 20 files. The per-file limit adapts to reported device memory (150–250 MB), with a 500 MB general queue cap; audio/video use a stricter 150–200 MB per-file cap and 250 MB combined. Image processing is limited to 40 megapixels. ZIP extraction remains capped by entry count and declared uncompressed sizes.
 - These limits reduce accidental resource exhaustion but do not eliminate malformed-file, parser, browser or decompression risks. Keep your browser updated.
 - Files are held in browser memory during processing. Clear the queue and close the tab when finished.
 - GitHub Pages does not let this project configure all HTTP response security headers. The app therefore cannot claim full server-header hardening.
