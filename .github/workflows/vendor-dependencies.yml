@@ -1,0 +1,78 @@
+name: Vendor dependencies and checks
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'app.js'
+      - 'index.html'
+      - 'sw.js'
+      - 'tests/**'
+      - '.github/workflows/vendor-dependencies.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: filex-vendor-main
+  cancel-in-progress: false
+
+jobs:
+  vendor-and-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install pinned browser libraries
+        run: |
+          npm install --prefix .deps --no-save --ignore-scripts --no-audit --no-fund \
+            jszip@3.10.1 \
+            pdf-lib@1.17.1 \
+            pdfjs-dist@3.11.174 \
+            xlsx@0.18.5 \
+            mammoth@1.8.0 \
+            @ffmpeg/ffmpeg@0.12.10 \
+            @ffmpeg/core@0.12.10
+      - name: Copy browser bundles and license notices
+        run: |
+          mkdir -p vendor/licenses
+          cp .deps/node_modules/jszip/dist/jszip.min.js vendor/jszip.min.js
+          cp .deps/node_modules/pdf-lib/dist/pdf-lib.min.js vendor/pdf-lib.min.js
+          cp .deps/node_modules/pdfjs-dist/build/pdf.min.js vendor/pdf.min.js
+          cp .deps/node_modules/pdfjs-dist/build/pdf.worker.min.js vendor/pdf.worker.min.js
+          cp .deps/node_modules/xlsx/dist/xlsx.full.min.js vendor/xlsx.full.min.js
+          cp .deps/node_modules/mammoth/mammoth.browser.min.js vendor/mammoth.browser.min.js
+          cp .deps/node_modules/@ffmpeg/ffmpeg/dist/umd/ffmpeg.js vendor/ffmpeg.js
+          cp .deps/node_modules/@ffmpeg/core/dist/umd/ffmpeg-core.js vendor/ffmpeg-core.js
+          cp .deps/node_modules/@ffmpeg/core/dist/umd/ffmpeg-core.wasm vendor/ffmpeg-core.wasm
+          for pkg in jszip pdf-lib pdfjs-dist xlsx mammoth @ffmpeg/ffmpeg @ffmpeg/core; do
+            mkdir -p "vendor/licenses/$pkg"
+            find ".deps/node_modules/$pkg" -maxdepth 1 -type f -iname 'LICENSE*' -exec cp {} "vendor/licenses/$pkg/" \; || true
+          done
+      - name: Syntax and static security checks
+        run: |
+          node --check app.js
+          node tests/static-check.mjs
+      - name: Dependency vulnerability report
+        continue-on-error: true
+        run: |
+          npm audit --prefix .deps --json > dependency-audit.json || true
+          node -e "const a=require('./dependency-audit.json'); console.log('Dependency audit:', JSON.stringify(a.metadata?.vulnerabilities || {}));"
+      - name: Commit vendored dependencies
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add vendor
+          if git diff --cached --quiet; then
+            echo "Vendor files are already current."
+          else
+            git commit -m "Vendor pinned browser conversion dependencies"
+            git push
+          fi
