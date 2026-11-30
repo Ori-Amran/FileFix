@@ -26,6 +26,7 @@ try {
   page.on('console',m=>{if(m.type()==='error')errors.push(m.text())});
   await page.goto('http://127.0.0.1:4173/index.html',{waitUntil:'domcontentloaded'});
   await page.waitForFunction(()=>!!window.FFmpegWASM?.FFmpeg,{timeout:15000});
+  await page.waitForFunction(()=>!!window.pdfjsLib,{timeout:15000});
   const sample=fs.readFileSync(path.join(root,'tests','sample.mp4'));
   const result=await page.evaluate(async bytes=>{
     const ffmpeg=new window.FFmpegWASM.FFmpeg();
