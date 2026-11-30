@@ -11,3 +11,10 @@ FileX is a static browser application. It does not operate a server-side file co
 
 ## Responsible disclosure
 Please provide the affected URL or file, browser and operating system, impact, and reproducible steps. Allow reasonable time for a fix before public disclosure. Do not test against other users or upload real personal/confidential data.
+
+## Design notes
+- Conversion files are read through the browser File API and processed in browser memory.
+- Runtime JavaScript and WebAssembly dependencies are pinned and served from this repository's same origin; no runtime CDN loader is intended.
+- The app applies client-side size/count limits and uses a restrictive Content Security Policy meta element. GitHub Pages does not provide this repository with arbitrary response-header configuration; a meta CSP cannot replace all HTTP security headers.
+- FFmpeg.wasm is a complex parser for untrusted media. Do not treat local processing as a security sandbox. Keep dependencies updated and avoid sensitive files on shared devices.
+- Static CI checks do not replace manual code review, fuzzing, or a professional penetration test.
