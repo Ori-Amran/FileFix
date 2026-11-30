@@ -12,7 +12,7 @@ FileX includes third-party browser libraries. Their licenses apply to those comp
 | @ffmpeg/ffmpeg | 0.12.10 | MIT |
 | @ffmpeg/core | 0.12.10 | GPL-2.0-or-later |
 
-The exact license texts distributed with the installed packages are copied into `vendor/licenses/` by the dependency workflow.
+The exact license texts distributed with the installed packages are copied into `vendor/licenses/` by the dependency workflow. The full GPL-2.0-or-later text is also included at `vendor/licenses/GPL-2.0-or-later.txt`.
 
 ## FFmpeg source and license
 
