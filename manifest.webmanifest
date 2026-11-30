@@ -1,1 +1,15 @@
-{"name":"FileX","short_name":"FileX","start_url":"./","display":"standalone","background_color":"#f7f8fc","theme_color":"#6558e8","icons":[{"src":"assets/favicon.svg","sizes":"any","type":"image/svg+xml"}]}
+{
+  "name": "FileX — File Converter",
+  "short_name": "FileX",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f7f8fc",
+  "theme_color": "#6558e8",
+  "icons": [
+    {
+      "src": "assets/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
