@@ -39,7 +39,7 @@ See [Privacy Policy](privacy.html) and [Terms of Use](terms.html). These are gen
 MIT. See [LICENSE](LICENSE).
 
 ## Local dependencies and media conversion
-The `Vendor dependencies` workflow downloads pinned packages and commits browser-ready files into `vendor/`. Video/audio conversion uses a single-thread FFmpeg.wasm core hosted on the same origin, avoiding cross-origin workers and the SharedArrayBuffer requirement of multithread builds. Available output formats: MP4, AVI, MKV, MOV, WEBM, GIF, MP3, WAV, OGG, FLAC, M4A and AAC. Actual codec support depends on the bundled FFmpeg build and source file.
+The `Vendor dependencies` workflow downloads pinned packages and commits browser-ready files into `vendor/`. Video/audio conversion uses a single-thread FFmpeg.wasm core hosted on the same origin, avoiding cross-origin workers and the SharedArrayBuffer requirement of multithread builds. Available output formats: MP4, AVI, MKV, MOV, FLV, MPG, TS, 3GP, WEBM, GIF, MP3, WAV, OGG, FLAC, M4A and AAC. Actual codec support depends on the bundled FFmpeg build and source file.
 
 ## Automated checks
 The GitHub Actions workflow runs JavaScript syntax checks and static security assertions, then reports dependency audit findings. These are smoke checks, not a penetration test or a guarantee that all dependencies are vulnerability-free.
