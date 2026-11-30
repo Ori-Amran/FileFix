@@ -81,10 +81,14 @@ jobs:
             jszip@3.10.1 pdf-lib@1.17.1 pdfjs-dist@6.2.108 \
             xlsx@https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz mammoth@1.11.0 \
             @ffmpeg/ffmpeg@0.12.10 @ffmpeg/core@0.12.10 playwright@1.56.1
-          npm audit --audit-level=moderate --json > ../dependency-audit.json
+          set +e
+          npm audit --json > ../dependency-audit.json
+          audit_status=$?
+          set -e
           cd ..
           node -e "const a=require('./dependency-audit.json'); console.log('Dependency audit summary:', JSON.stringify(a.metadata?.vulnerabilities || {})); for (const [name,v] of Object.entries(a.vulnerabilities || {})) console.log('AUDIT_ITEM', JSON.stringify({name,severity:v.severity,range:v.range,via:v.via,fixAvailable:v.fixAvailable}));"
           rm -rf audit-temp
+          if [ "$audit_status" -ne 0 ]; then echo "Dependency audit found vulnerabilities or could not complete."; exit "$audit_status"; fi
       - name: Commit vendored dependencies
         run: |
           git config user.name "github-actions[bot]"
