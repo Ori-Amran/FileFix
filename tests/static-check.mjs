@@ -1,0 +1,27 @@
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+
+const read = (p) => fs.readFileSync(new URL('../' + p, import.meta.url), 'utf8');
+const html = read('index.html');
+const app = read('app.js');
+const sw = read('sw.js');
+const privacy = read('privacy.html');
+
+assert.match(html, /Content-Security-Policy/,'CSP meta policy missing');
+assert.doesNotMatch(html, /<script[^>]+src=["']https?:/i,'External script source found');
+assert.doesNotMatch(html, /cdn\.jsdelivr\.net|fonts\.googleapis\.com/i,'External CDN/font URL found in HTML');
+assert.doesNotMatch(app, /https?:\/\//i,'External runtime URL found in app.js');
+assert.match(app, /FFmpegWASM\?\.FFmpeg/,'New local FFmpeg UMD API not used');
+assert.match(app, /vendor\/ffmpeg-core\.wasm/,'Local FFmpeg WASM core path missing');
+assert.match(app, /vendor\/pdf\.worker\.min\.js/,'Local PDF.js worker path missing');
+for (const fmt of ['MP4','AVI','MKV','MOV','WEBM','GIF','MP3','WAV','OGG','FLAC','M4A','AAC']) {
+  assert.ok(app.includes(fmt), 'Missing conversion format: ' + fmt);
+}
+assert.match(app, /100\*1024\*1024/,'Per-file size cap missing');
+assert.match(sw, /vendor\/ffmpeg-core\.wasm/,'Service worker does not precache FFmpeg core');
+assert.match(sw, /vendor\/pdf\.worker\.min\.js/,'Service worker does not precache PDF worker');
+assert.match(privacy, /אינם מועלים לשרת FileX/,'Privacy statement about local files missing');
+for (const p of ['vendor/jszip.min.js','vendor/pdf-lib.min.js','vendor/pdf.min.js','vendor/pdf.worker.min.js','vendor/xlsx.full.min.js','vendor/mammoth.browser.min.js','vendor/ffmpeg.js','vendor/ffmpeg-core.js','vendor/ffmpeg-core.wasm']) {
+  assert.ok(fs.existsSync(new URL('../' + p, import.meta.url)), 'Missing vendored dependency: ' + p);
+}
+console.log('FileX static security/smoke checks passed.');
