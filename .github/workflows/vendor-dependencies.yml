@@ -45,11 +45,11 @@ jobs:
       - name: Copy browser bundles and license notices
         run: |
           mkdir -p vendor/licenses
-          rm -f vendor/pdf.min.js vendor/pdf.worker.min.js
+          rm -f vendor/pdf.min.js vendor/pdf.worker.min.js vendor/pdf-loader.mjs vendor/pdf.min.mjs vendor/pdf.worker.min.mjs
           cp .deps/node_modules/jszip/dist/jszip.min.js vendor/jszip.min.js
           cp .deps/node_modules/pdf-lib/dist/pdf-lib.min.js vendor/pdf-lib.min.js
-          cp .deps/node_modules/pdfjs-dist/build/pdf.min.mjs vendor/pdf.min.mjs
-          cp .deps/node_modules/pdfjs-dist/build/pdf.worker.min.mjs vendor/pdf.worker.min.mjs
+          cp .deps/node_modules/pdfjs-dist/build/pdf.min.mjs vendor/pdf-module.js
+          cp .deps/node_modules/pdfjs-dist/build/pdf.worker.min.mjs vendor/pdf-worker.js
           cp .deps/node_modules/xlsx/dist/xlsx.full.min.js vendor/xlsx.full.min.js
           cp .deps/node_modules/mammoth/mammoth.browser.min.js vendor/mammoth.browser.min.js
           cp .deps/node_modules/@ffmpeg/ffmpeg/dist/umd/ffmpeg.js vendor/ffmpeg.js
