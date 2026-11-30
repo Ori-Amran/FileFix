@@ -17,7 +17,7 @@ Serve this directory over HTTP (for example `python -m http.server 8000`) and op
 GitHub Pages → Settings → Pages → Deploy from branch → main → /(root).
 
 ## Privacy and network requests
-FileX does not provide a conversion backend. The files selected by a visitor are processed locally in their browser and are not uploaded by the application to a FileX server. The application currently loads several third-party JavaScript/WASM libraries from jsDelivr when the page opens or when a conversion engine is needed. Therefore the browser contacts the CDN and the CDN may receive ordinary connection metadata (such as IP address, request time and requested resource). The app does not include analytics, advertising trackers, accounts, or server-side file storage.
+FileX does not provide a conversion backend. The files selected by a visitor are processed locally in their browser and are not uploaded by the application to a FileX server. The application loads pinned JavaScript/WASM libraries from the repository itself. Conversion engines do not require third-party CDN requests at runtime. GitHub Pages still receives standard website request metadata. The app does not include analytics, advertising trackers, accounts, or server-side file storage.
 
 The site host (GitHub Pages) also receives standard web-request metadata when the site is visited. This privacy description is not a promise that the browser, operating system, extensions, CDN or hosting provider cannot access information.
 
@@ -30,10 +30,16 @@ The site host (GitHub Pages) also receives standard web-request metadata when th
 - GitHub Pages does not let this project configure all HTTP response security headers. The app therefore cannot claim full server-header hardening.
 
 ## Third-party libraries
-JSZip, pdf-lib, PDF.js, SheetJS, Mammoth and FFmpeg.wasm are loaded from jsDelivr. Review each upstream project's license and security advisories before changing versions. FFmpeg core is fetched from jsDelivr on first audio/video conversion.
+JSZip, pdf-lib, PDF.js, SheetJS, Mammoth and FFmpeg.wasm are vendored under `vendor/` by the GitHub Actions dependency workflow. Original license files are retained in `vendor/licenses/`. Review upstream licenses and advisories before upgrading.
 
 ## Legal
 See [Privacy Policy](privacy.html) and [Terms of Use](terms.html). These are general informational documents, not legal advice.
 
 ## License
 MIT. See [LICENSE](LICENSE).
+
+## Local dependencies and media conversion
+The `Vendor dependencies` workflow downloads pinned packages and commits browser-ready files into `vendor/`. Video/audio conversion uses a single-thread FFmpeg.wasm core hosted on the same origin, avoiding cross-origin workers and the SharedArrayBuffer requirement of multithread builds. Available output formats: MP4, AVI, MKV, MOV, WEBM, GIF, MP3, WAV, OGG, FLAC, M4A and AAC. Actual codec support depends on the bundled FFmpeg build and source file.
+
+## Automated checks
+The GitHub Actions workflow runs JavaScript syntax checks and static security assertions, then reports dependency audit findings. These are smoke checks, not a penetration test or a guarantee that all dependencies are vulnerability-free.
