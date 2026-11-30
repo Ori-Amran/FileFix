@@ -24,7 +24,7 @@ The site host (GitHub Pages) also receives standard web-request metadata when th
 ## Security limits
 - This is a browser-side utility, not a certified secure file-processing environment.
 - Use only files you are authorized to process. Avoid uploading highly confidential files to a device/browser you do not control.
-- Current client-side safeguards limit selection to 20 files, 100 MB per file and 300 MB total; image processing is limited to 40 megapixels; audio/video inputs are limited to 150 MB; ZIP extraction is capped by entry count and declared uncompressed sizes.
+- Current client-side safeguards limit selection to 20 files, 100 MB per file and 300 MB total; image processing is limited to 40 megapixels; audio/video inputs are limited to 100 MB; ZIP extraction is capped by entry count and declared uncompressed sizes.
 - These limits reduce accidental resource exhaustion but do not eliminate malformed-file, parser, browser or decompression risks. Keep your browser updated.
 - Files are held in browser memory during processing. Clear the queue and close the tab when finished.
 - GitHub Pages does not let this project configure all HTTP response security headers. The app therefore cannot claim full server-header hardening.
