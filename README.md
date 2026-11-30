@@ -1,4 +1,4 @@
-# FileFix 1.1
+# FileX 1.1
 
 Free, bilingual (Hebrew/English), privacy-first file conversion tools that run in the browser.
 
@@ -28,7 +28,7 @@ Upload the contents of this folder to the repository root, commit to `main`, the
 
 ## Privacy and network behavior
 
-Selected files are processed in the browser and are not uploaded to a FileFix backend. The application downloads open-source JavaScript/WASM libraries from public CDNs when the page loads or when a conversion engine is first used. Those library requests require internet access. The website host and CDN can receive ordinary connection metadata; the files selected for conversion are not sent to them by this app.
+Selected files are processed in the browser and are not uploaded to a FileX backend. The application downloads open-source JavaScript/WASM libraries from public CDNs when the page loads or when a conversion engine is first used. Those library requests require internet access. The website host and CDN can receive ordinary connection metadata; the files selected for conversion are not sent to them by this app.
 
 ## Important limitations
 
