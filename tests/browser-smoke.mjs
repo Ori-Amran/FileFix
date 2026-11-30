@@ -51,7 +51,7 @@ try {
       const out=await ffmpeg.readFile(name);
       if(!(out instanceof Uint8Array)||out.length<100)throw new Error(format+' output is empty or too small');
       const signature=String.fromCharCode(...out.slice(0,4));
-      if(signatureExpected&&signature!==signatureExpected)throw new Error(format+' output signature mismatch: '+signature);
+      if(signatureExpected&&(signatureExpected==='FLV'?signature.slice(0,3)!=='FLV':signature!==signatureExpected))throw new Error(format+' output signature mismatch: '+signature);
       results.push({format,bytes:out.length,signature});
       await ffmpeg.deleteFile(name);
     }
