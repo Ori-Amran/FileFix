@@ -45,6 +45,7 @@ jobs:
       - name: Copy browser bundles and license notices
         run: |
           mkdir -p vendor/licenses
+          rm -f vendor/pdf.min.js vendor/pdf.worker.min.js
           cp .deps/node_modules/jszip/dist/jszip.min.js vendor/jszip.min.js
           cp .deps/node_modules/pdf-lib/dist/pdf-lib.min.js vendor/pdf-lib.min.js
           cp .deps/node_modules/pdfjs-dist/build/pdf.min.mjs vendor/pdf.min.mjs
