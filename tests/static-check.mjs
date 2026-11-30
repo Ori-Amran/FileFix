@@ -7,7 +7,10 @@ const app = read('app.js');
 const sw = read('sw.js');
 const privacy = read('privacy.html');
 
-assert.match(html, /Content-Security-Policy/,'CSP meta policy missing');
+assert.match(html, /Content-Security-Policy/,"CSP meta policy missing");
+assert.match(html, /href="privacy\.html"/,"Privacy policy link missing");
+assert.match(html, /href="terms\.html"/,"Terms link missing");
+assert.match(html, /id="faq"/,"Homepage FAQ section missing");
 assert.doesNotMatch(html, /<script[^>]+src=["']https?:/i,'External script source found');
 assert.doesNotMatch(html, /cdn\.jsdelivr\.net|fonts\.googleapis\.com/i,'External CDN/font URL found in HTML');
 assert.doesNotMatch(app, /https?:\/\//i,'External runtime URL found in app.js');
