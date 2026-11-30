@@ -6,7 +6,7 @@ FileX includes third-party browser libraries. Their licenses apply to those comp
 |---|---:|---|
 | JSZip | 3.10.1 | MIT |
 | pdf-lib | 1.17.1 | MIT |
-| PDF.js | 5.6.205 | Apache-2.0 |
+| PDF.js | 6.2.108 | Apache-2.0 |
 | SheetJS Community Edition | 0.20.3 | Apache-2.0 |
 | Mammoth | 1.11.0 | BSD-2-Clause |
 | @ffmpeg/ffmpeg | 0.12.10 | MIT |
