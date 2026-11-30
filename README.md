@@ -30,7 +30,7 @@ The site host (GitHub Pages) also receives standard web-request metadata when th
 - GitHub Pages does not let this project configure all HTTP response security headers. The app therefore cannot claim full server-header hardening.
 
 ## Third-party libraries
-JSZip, pdf-lib, PDF.js 5.6.205, SheetJS 0.20.3, Mammoth 1.11.0 and FFmpeg.wasm are vendored under `vendor/` by the GitHub Actions dependency workflow. Original license files are retained in `vendor/licenses/`. Review upstream licenses and advisories before upgrading.
+JSZip, pdf-lib, PDF.js 6.2.108, SheetJS 0.20.3, Mammoth 1.11.0 and FFmpeg.wasm are vendored under `vendor/` by the GitHub Actions dependency workflow. Original license files are retained in `vendor/licenses/`. Review upstream licenses and advisories before upgrading.
 
 ## Legal
 See [Privacy Policy](privacy.html) and [Terms of Use](terms.html). These are general informational documents, not legal advice.
