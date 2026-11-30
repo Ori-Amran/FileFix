@@ -14,7 +14,7 @@ assert.doesNotMatch(app, /https?:\/\//i,'External runtime URL found in app.js');
 assert.match(app, /FFmpegWASM\?\.FFmpeg/,'New local FFmpeg UMD API not used');
 assert.match(app, /vendor\/ffmpeg-core\.wasm/,'Local FFmpeg WASM core path missing');
 assert.match(app, /vendor\/pdf\.worker\.min\.js/,'Local PDF.js worker path missing');
-for (const fmt of ['MP4','AVI','MKV','MOV','WEBM','GIF','MP3','WAV','OGG','FLAC','M4A','AAC']) {
+for (const fmt of ['MP4','AVI','MKV','MOV','FLV','MPG','TS','3GP','WEBM','GIF','MP3','WAV','OGG','FLAC','M4A','AAC']) {
   assert.ok(app.includes(fmt), 'Missing conversion format: ' + fmt);
 }
 assert.match(app, /100\*1024\*1024/,'Per-file size cap missing');
