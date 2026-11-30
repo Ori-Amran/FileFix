@@ -33,16 +33,33 @@ try {
     ffmpeg.on('log',({message})=>{if(message)logs.push(message)});
     await ffmpeg.load({coreURL:new URL('./vendor/ffmpeg-core.js',location.href).href,wasmURL:new URL('./vendor/ffmpeg-core.wasm',location.href).href});
     await ffmpeg.writeFile('sample.mp4',new Uint8Array(bytes));
-    const code=await ffmpeg.exec(['-hide_banner','-i','sample.mp4','-c:v','mpeg4','-q:v','5','-c:a','libmp3lame','-q:a','4','-y','sample.avi']);
-    if(code!==0)throw new Error('FFmpeg AVI transcode exit code: '+code+'; '+logs.slice(-8).join(' | '));
-    const out=await ffmpeg.readFile('sample.avi');
-    const signature=String.fromCharCode(...out.slice(0,4));
+    const jobs=[
+      ['AVI',['-hide_banner','-i','sample.mp4','-c:v','mpeg4','-q:v','5','-c:a','libmp3lame','-q:a','4','-y','sample.avi'],'sample.avi','RIFF'],
+      ['MKV',['-hide_banner','-i','sample.mp4','-c:v','libx264','-preset','ultrafast','-crf','23','-c:a','aac','-b:a','128k','-y','sample.mkv'],'sample.mkv',null],
+      ['MOV',['-hide_banner','-i','sample.mp4','-c:v','libx264','-preset','ultrafast','-crf','23','-c:a','aac','-b:a','128k','-y','sample.mov'],'sample.mov',null],
+      ['FLV',['-hide_banner','-i','sample.mp4','-c:v','flv','-b:v','800k','-c:a','libmp3lame','-q:a','4','-f','flv','-y','sample.flv'],'sample.flv','FLV'],
+      ['MPG',['-hide_banner','-i','sample.mp4','-c:v','mpeg2video','-q:v','5','-c:a','mp2','-f','mpeg','-y','sample.mpg'],'sample.mpg',null],
+      ['TS',['-hide_banner','-i','sample.mp4','-c:v','mpeg2video','-q:v','5','-c:a','mp2','-f','mpegts','-y','sample.ts'],'sample.ts',null],
+      ['3GP',['-hide_banner','-i','sample.mp4','-c:v','mpeg4','-q:v','5','-c:a','aac','-b:a','96k','-f','3gp','-y','sample.3gp'],'sample.3gp',null],
+      ['WEBM',['-hide_banner','-i','sample.mp4','-c:v','libvpx','-deadline','realtime','-cpu-used','8','-c:a','libvorbis','-y','sample.webm'],'sample.webm',null],
+      ['GIF',['-hide_banner','-i','sample.mp4','-an','-vf','fps=12,scale=64:-1','-loop','0','-y','sample.gif'],'sample.gif',null]
+    ];
+    const results=[];
+    for(const [format,args,name,signatureExpected] of jobs){
+      const code=await ffmpeg.exec(args);
+      if(code!==0)throw new Error(format+' transcode exit code '+code+'; '+logs.slice(-10).join(' | '));
+      const out=await ffmpeg.readFile(name);
+      if(!(out instanceof Uint8Array)||out.length<100)throw new Error(format+' output is empty or too small');
+      const signature=String.fromCharCode(...out.slice(0,4));
+      if(signatureExpected&&signature!==signatureExpected)throw new Error(format+' output signature mismatch: '+signature);
+      results.push({format,bytes:out.length,signature});
+      await ffmpeg.deleteFile(name);
+    }
     await ffmpeg.deleteFile('sample.mp4');
-    await ffmpeg.deleteFile('sample.avi');
     await ffmpeg.terminate();
-    return {bytes:out.length,signature};
+    return results;
   },Array.from(sample));
-  if(result.signature!=='RIFF'||result.bytes<100)throw new Error('AVI output did not look valid: '+JSON.stringify(result));
+
   if(errors.length)throw new Error('Browser errors: '+errors.join(' | '));
   console.log('Browser FFmpeg smoke test passed:',JSON.stringify(result));
 } finally {
