@@ -75,5 +75,6 @@ jobs:
             echo "Vendor files are already current."
           else
             git commit -m "Vendor pinned browser conversion dependencies"
+            git pull --rebase origin main
             git push
           fi
