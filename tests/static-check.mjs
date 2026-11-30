@@ -18,7 +18,8 @@ for (const fmt of ['MP4','AVI','MKV','MOV','WEBM','GIF','MP3','WAV','OGG','FLAC'
   assert.ok(app.includes(fmt), 'Missing conversion format: ' + fmt);
 }
 assert.match(app, /100\*1024\*1024/,'Per-file size cap missing');
-assert.match(sw, /vendor\/ffmpeg-core\.wasm/,'Service worker does not precache FFmpeg core');
+assert.match(sw, /cache\.put\(e\.request/,'Service worker does not cache same-origin runtime assets');
+assert.doesNotMatch(sw, /vendor\/ffmpeg-core\.wasm/,'Large FFmpeg core should load lazily, not on every first visit');
 assert.match(sw, /vendor\/pdf\.worker\.min\.js/,'Service worker does not precache PDF worker');
 assert.match(privacy, /אינו שולח את תוכן הקבצים לשרת FileX/,'Privacy statement about local files missing');
 for (const p of ['vendor/jszip.min.js','vendor/pdf-lib.min.js','vendor/pdf.min.js','vendor/pdf.worker.min.js','vendor/xlsx.full.min.js','vendor/mammoth.browser.min.js','vendor/ffmpeg.js','vendor/814.ffmpeg.js','vendor/ffmpeg-core.js','vendor/ffmpeg-core.wasm']) {
